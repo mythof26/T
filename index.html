@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aura Memos</title>
+    <meta name="description" content="A beautiful glassmorphism memo application.">
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="background-container">
+        <div class="orb orb-1"></div>
+        <div class="orb orb-2"></div>
+        <div class="orb orb-3"></div>
+        <div class="backdrop-glass"></div>
+    </div>
+    
+    <div class="app-container">
+        <header>
+            <h1><i class="fa-solid fa-sparkles"></i> Aura</h1>
+            <p>Capture your thoughts in style.</p>
+        </header>
+
+        <main>
+            <section class="input-section">
+                <form id="note-form" class="glass-panel">
+                    <div class="input-group">
+                        <input type="text" id="note-title" placeholder="Title your thought..." required autocomplete="off">
+                    </div>
+                    <div class="input-group">
+                        <textarea id="note-content" placeholder="What's on your mind?" required></textarea>
+                    </div>
+                    <div class="form-actions">
+                        <button type="submit" id="add-btn" class="primary-btn">
+                            <span class="btn-text">Save Note</span>
+                            <i class="fa-solid fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </form>
+            </section>
+
+            <section class="notes-section">
+                <div class="notes-grid" id="notes-grid">
+                    <!-- Notes dynamically injected here -->
+                </div>
+            </section>
+        </main>
+    </div>
+    
+    <!-- Edit Modal -->
+    <div id="edit-modal" class="modal-overlay">
+        <div class="modal-container glass-panel">
+            <div class="modal-header">
+                <h2>Edit Note</h2>
+                <button class="close-btn" id="close-modal"><i class="fa-solid fa-xmark"></i></button>
+            </div>
+            <form id="edit-form">
+                <input type="hidden" id="edit-note-id">
+                <div class="input-group">
+                    <input type="text" id="edit-note-title" placeholder="Title" required autocomplete="off">
+                </div>
+                <div class="input-group">
+                    <textarea id="edit-note-content" placeholder="Note content..." required></textarea>
+                </div>
+                <div class="form-actions right">
+                    <button type="submit" class="primary-btn save-btn">
+                        <i class="fa-solid fa-check"></i> Update
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
